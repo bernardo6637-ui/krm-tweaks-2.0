@@ -1,0 +1,27 @@
+{
+  "name": "krm-tweaks",
+  "productName": "KRM TWEAKS",
+  "version": "0.1.0",
+  "description": "KRM TWEAKS - otimização e diagnóstico de PCs Windows",
+  "author": "KRM",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "cd server && npm start",
+    "test": "node --test app/scanner/normalize.test.js app/engine/engine.test.js && cd server && npm test",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.krm.tweaks",
+    "productName": "KRM TWEAKS",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["app/**/*", "!app/dev/**", "package.json"],
+    "asarUnpack": ["app/scanner/*.ps1"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png", "requestedExecutionLevel": "asInvoker" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "KRM TWEAKS", "artifactName": "KRM-TWEAKS-Setup-${version}.${ext}" }
+  }
+}

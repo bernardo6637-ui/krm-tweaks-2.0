@@ -1,0 +1,16 @@
+{
+  "name": "krm-tweaks-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor de licenças e contas do KRM TWEAKS",
+  "main": "index.js",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/api.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0"
+  }
+}
